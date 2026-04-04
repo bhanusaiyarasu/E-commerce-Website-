@@ -1,0 +1,183 @@
+/* Address.css - Boutique Atelier */
+.address-container {
+    padding: 120px 5% 60px;
+    background-color: #fdfdfd;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.address-header {
+    text-align: center;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.address-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 200;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.address-header p {
+    color: #999;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.address-layout {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 60px;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+}
+
+/* Map Styling - Premium */
+.map-section {
+    height: 600px;
+    width: 100%;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.04);
+}
+
+.leaflet-container {
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* Form Styling */
+.manual-entry-section {
+    padding: 40px;
+    background: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    border-radius: 20px;
+}
+
+.manual-entry-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666;
+}
+
+.form-group input {
+    padding: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #c5a059;
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.08);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.action-buttons {
+    margin-top: 40px;
+}
+
+.confirm-address-btn {
+    width: 100%;
+    padding: 20px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 60px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.confirm-address-btn:hover {
+    background: #c5a059;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(197, 160, 89, 0.2);
+}
+
+@media (max-width: 1024px) {
+    .address-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .map-section {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .address-container {
+        padding: 80px 4% 40px;
+    }
+    .address-header h1 {
+        font-size: 2rem;
+        letter-spacing: 5px;
+    }
+    .map-section {
+        height: 350px;
+    }
+    .manual-entry-section {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .address-header h1 {
+        font-size: 1.6rem;
+        letter-spacing: 3px;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .map-section {
+        height: 280px;
+    }
+}

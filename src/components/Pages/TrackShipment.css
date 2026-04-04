@@ -1,0 +1,342 @@
+/* TrackShipment.css - Boutique Atelier Tracking Overhaul */
+.track-container {
+    padding: 120px 8% 100px;
+    background: #fdfdfd;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.track-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.track-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: #c5a059; /* Gold accent */
+    margin-bottom: 15px;
+    display: block;
+}
+
+.track-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.order-badge {
+    display: inline-block;
+    padding: 10px 25px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: #777;
+    text-transform: uppercase;
+}
+
+.track-content {
+    display: grid;
+    grid-template-columns: 1.5fr 450px;
+    gap: 100px;
+    max-width: 1500px;
+    width: 100%;
+}
+
+.timeline-card {
+    background: #fff;
+    padding: 60px;
+    border-radius: 40px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.02);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.status-announcement {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.delivery-estimate {
+    color: #888;
+    font-size: 1.1rem;
+    margin-bottom: 70px;
+}
+
+.delivery-estimate strong {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* Timeline Stylization */
+.status-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    position: relative;
+    padding-left: 80px;
+}
+
+.timeline-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    position: relative;
+    opacity: 0.3;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-step.completed {
+    opacity: 0.8;
+}
+
+.timeline-step.active {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+.step-marker {
+    position: absolute;
+    left: -80px;
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: all 0.5s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.timeline-step.active .step-marker {
+    border-color: #c5a059;
+    box-shadow: 0 10px 25px rgba(197, 160, 89, 0.2);
+}
+
+.step-icon {
+    font-size: 1.4rem;
+}
+
+.step-line {
+    position: absolute;
+    top: 50px;
+    left: 24px;
+    width: 1px; /* Ultra-thin variant */
+    height: calc(100% + 50px);
+    background: #f0f0f0;
+    z-index: 1;
+}
+
+.timeline-step.completed .step-line {
+    background: #c5a059; /* Gold line for path traveled */
+}
+
+.step-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.step-info p {
+    color: #999;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.location-summary {
+    margin-top: 50px;
+    padding: 35px;
+    background: rgba(0, 0, 0, 0.015);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.location-summary h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.location-text {
+    font-size: 1rem;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.last-update {
+    font-size: 0.8rem;
+    color: #bbb;
+    margin-top: 8px;
+}
+
+/* Sidebar Overhaul */
+.review-card {
+    position: sticky;
+    top: 120px;
+    background: #fff;
+    padding: 50px;
+    border-radius: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.02);
+}
+
+.crest-mini {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #c5a059;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: #c5a059;
+    letter-spacing: 1px;
+}
+
+.review-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.mini-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.item-name {
+    color: #666;
+}
+
+.item-price {
+    font-weight: 600;
+}
+
+.total-display {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 1.2rem;
+    padding: 25px 0;
+    border-top: 1px solid #f5f5f5;
+    border-bottom: 1px solid #f5f5f5;
+    margin: 30px 0 40px;
+}
+
+.address-display h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.address-display p {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+.help-btn {
+    width: 100%;
+    padding: 22px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 60px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-top: 40px;
+}
+
+.help-btn:hover {
+    background: #c5a059;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(197, 160, 89, 0.25);
+}
+
+@media (max-width: 1200px) {
+    .track-content {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .track-header h1 {
+        font-size: 2.8rem;
+    }
+    .review-card {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .track-container {
+        padding: 80px 5% 60px;
+    }
+    .track-header h1 {
+        font-size: 2.2rem;
+        letter-spacing: 8px;
+    }
+    .timeline-card {
+        padding: 40px 25px;
+    }
+    .status-timeline {
+        padding-left: 60px;
+    }
+    .step-marker {
+        left: -65px;
+        width: 40px;
+        height: 40px;
+    }
+    .step-icon {
+        font-size: 1.1rem;
+    }
+    .status-announcement {
+        font-size: 1.8rem;
+    }
+    .review-card {
+        padding: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .track-header h1 {
+        font-size: 1.8rem;
+        letter-spacing: 5px;
+    }
+    .status-announcement {
+        font-size: 1.5rem;
+    }
+    .step-info h3 {
+        font-size: 1.1rem;
+    }
+}

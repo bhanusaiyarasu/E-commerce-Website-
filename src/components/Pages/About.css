@@ -1,0 +1,132 @@
+/* src/Pages/About.css */
+.about-container {
+  color: #fff;
+  background: #0a0a0a;
+}
+
+.about-hero {
+  height: 80vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../assets/about_hero.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+} 
+
+.about-hero h1 {
+  font-size: 4.5rem;
+  font-weight: 200;
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.about-section {
+  padding: 120px 10%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-section.reverse {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.about-content h2 {
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #ccc;
+  margin-bottom: 40px;
+}
+
+.about-img-wrapper {
+  height: 600px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.about-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s ease;
+}
+
+.about-section:hover .about-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding: 100px 10%;
+  background: #111;
+}
+
+.value-item {
+  text-align: center;
+  padding: 40px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.4s ease;
+}
+
+.value-item:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+.value-item h3 {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.value-item p {
+  color: #888;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.story-outro {
+  padding: 100px 10%;
+  text-align: center;
+  background: #000;
+}
+
+.story-outro blockquote {
+  font-size: 2rem;
+  font-style: italic;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+@media (max-width: 992px) {
+  .about-section, .about-section.reverse {
+    grid-template-columns: 1fr;
+    padding: 80px 5%;
+  }
+  .about-hero h1 { font-size: 3rem; }
+  .values-grid { grid-template-columns: 1fr; }
+}

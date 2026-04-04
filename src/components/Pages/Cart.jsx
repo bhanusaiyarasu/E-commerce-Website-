@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import './Cart.css';
+
+const Cart = ({ cartItems, updateQuantity, removeItem }) => {
+    const navigate = useNavigate();
+    const subtotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+    const shipping = 0; // Complimentary
+    const tax = subtotal * 0.08;
+    const total = subtotal + shipping + tax;
+
+    if (cartItems.length === 0) {
+        return (
+            <div className="cart-container empty-cart">
+                <h2>Your Bag is Empty</h2>
+                <p>The finest organic luxury is just a click away.</p>
+                <Link to="/shop" className="continue-shopping">Explore Collection</Link>
+            </div>
+        );
+    }
+
+    return (
+        <div className="cart-container">
+            <header className="cart-header">
+                <h1>Your Shopping Bag</h1>
+                <p>{cartItems.length} {cartItems.length === 1 ? 'item' : 'items'} in your collection</p>
+            </header>
+
+            <div className="cart-grid">
+                <main className="cart-items">
+                    {cartItems.map(item => (
+                        <article key={item.id} className="cart-item">
+                            <img src={item.image} alt={item.name} className="cart-item-img" />
+                            
+                            <div className="cart-item-info">
+                                <h3>{item.name}</h3>
+                                <p>Ref. 00{item.id}</p>
+                            </div>
+
+                            <div className="cart-item-price">
+                                ${item.price}
+                            </div>
+
+                            <div className="quantity-control">
+                                <button onClick={() => updateQuantity(item.id, -1)} aria-label="Decrease quantity">—</button>
+                                <span>{item.quantity}</span>
+                                <button onClick={() => updateQuantity(item.id, 1)} aria-label="Increase quantity">+</button>
+                            </div>
+
+                            <button 
+                                className="remove-btn" 
+                                onClick={() => removeItem(item.id)}
+                                aria-label="Remove item"
+                            >
+                                ✕
+                            </button>
+                        </article>
+                    ))}
+                </main>
+
+                <aside className="cart-summary">
+                    <h2>Order Summary</h2>
+                    
+                    <div className="summary-row">
+                        <span>Subtotal</span>
+                        <span>${subtotal.toFixed(2)}</span>
+                    </div>
+
+                    <div className="summary-row">
+                        <span>Shipping</span>
+                        <span>Complimentary</span>
+                    </div>
+
+                    <div className="summary-row">
+                        <span>Estimated Tax</span>
+                        <span>${tax.toFixed(2)}</span>
+                    </div>
+
+                    <div className="summary-row total">
+                        <span>Total</span>
+                        <span>${total.toFixed(2)}</span>
+                    </div>
+
+                    <p className="shipping-promo">You are eligible for complimentary global shipping.</p>
+
+                    <button className="checkout-btn" onClick={() => navigate('/address')}>Proceed to Checkout</button>
+                </aside>
+            </div>
+        </div>
+    );
+};
+
+export default Cart;
