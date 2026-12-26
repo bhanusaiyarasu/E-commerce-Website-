@@ -80,11 +80,11 @@
     box-shadow: 0 50px 100px rgba(0, 0, 0, 0.2);
 }
 
-.form-group {
+.contact-form-wrapper .form-group {
     margin-bottom: 40px;
 }
 
-.form-group label {
+.contact-form-wrapper .form-group label {
     display: block;
     font-size: 0.7rem;
     letter-spacing: 3px;
@@ -93,8 +93,8 @@
     margin-bottom: 15px;
 }
 
-.form-group input,
-.form-group textarea {
+.contact-form-wrapper .form-group input,
+.contact-form-wrapper .form-group textarea {
     width: 100%;
     background: transparent;
     border: none;
@@ -106,15 +106,22 @@
     transition: all 0.4s ease;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
+.contact-form-wrapper .form-group input::placeholder,
+.contact-form-wrapper .form-group textarea::placeholder {
     color: rgba(255, 255, 255, 0.15);
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.contact-form-wrapper .form-group input:focus,
+.contact-form-wrapper .form-group textarea:focus {
     border-color: #fff;
     padding-left: 8px;
+}
+
+.contact-status {
+    margin-bottom: 20px;
+    color: #c5a059;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
 }
 
 .submit-btn {

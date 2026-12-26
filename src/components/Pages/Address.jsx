@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import { useNavigate } from 'react-router-dom';
 import 'leaflet/dist/leaflet.css';
@@ -9,7 +9,7 @@ import './Address.css';
 import icon from 'leaflet/dist/images/marker-icon.png';
 import iconShadow from 'leaflet/dist/images/marker-shadow.png';
 
-let DefaultIcon = L.icon({
+const DefaultIcon = L.icon({
     iconUrl: icon,
     shadowUrl: iconShadow,
     iconSize: [25, 41],
@@ -18,61 +18,85 @@ let DefaultIcon = L.icon({
 
 L.Marker.prototype.options.icon = DefaultIcon;
 
-const Address = () => {
-    const navigate = useNavigate();
-    const [position, setPosition] = useState([51.505, -0.09]); // Default position: London
-    const [loading, setLoading] = useState(false);
-    const [addressForm, setAddressForm] = useState({
-        street: '',
-        city: '',
-        state: '',
-        zip: '',
-        country: ''
+const LocationMarker = ({ position, onSelectPosition }) => {
+    useMapEvents({
+        click(e) {
+            const { lat, lng } = e.latlng;
+            onSelectPosition(lat, lng);
+        },
     });
+
+    return position === null ? null : (
+        <Marker
+            position={position}
+            draggable={true}
+            eventHandlers={{
+                dragend: (e) => {
+                    const pos = e.target.getLatLng();
+                    onSelectPosition(pos.lat, pos.lng);
+                }
+            }}
+        />
+    );
+};
+
+const Address = ({ cartItems = [], savedDelivery, onSaveDelivery }) => {
+    const navigate = useNavigate();
+    const [position, setPosition] = useState(
+        () => savedDelivery?.coordinates || [51.505, -0.09]
+    );
+    const [loading, setLoading] = useState(false);
+    const [geocodeError, setGeocodeError] = useState('');
+    const [addressForm, setAddressForm] = useState(
+        () => savedDelivery?.address || {
+            street: '',
+            city: '',
+            state: '',
+            zip: '',
+            country: ''
+        }
+    );
+
+    useEffect(() => {
+        if (cartItems.length === 0) {
+            navigate('/cart', { replace: true });
+        }
+    }, [cartItems.length, navigate]);
 
     const fetchAddress = async (lat, lng) => {
         setLoading(true);
+        setGeocodeError('');
         try {
-            const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
+            );
+            if (!response.ok) {
+                throw new Error(`Geocoding failed (${response.status})`);
+            }
             const data = await response.json();
-            
+
             if (data && data.address) {
                 const { address } = data;
                 setAddressForm({
                     street: address.road || address.pedestrian || address.suburb || address.neighbourhood || '',
-                    city: address.city || address.town || address.village || '',
-                    state: address.state || '',
+                    city: address.city || address.town || address.village || address.county || '',
+                    state: address.state || address.region || '',
                     zip: address.postcode || '',
                     country: address.country || ''
                 });
+            } else {
+                setGeocodeError('No street details found for that pin. Please complete the fields manually.');
             }
-        } catch (error) {
-            console.error('Error fetching address:', error);
+        } catch {
+            setGeocodeError('Unable to look up that location automatically. Please enter your address manually.');
         } finally {
             setLoading(false);
         }
     };
 
-    // Helper component to handle map clicks
-    const LocationMarker = () => {
-        useMapEvents({
-            click(e) {
-                const { lat, lng } = e.latlng;
-                setPosition([lat, lng]);
-                fetchAddress(lat, lng);
-            },
-        });
-
-        return position === null ? null : (
-            <Marker position={position} draggable={true} eventHandlers={{
-                dragend: (e) => {
-                    const marker = e.target;
-                    const pos = marker.getLatLng();
-                    setPosition([pos.lat, pos.lng]);
-                    fetchAddress(pos.lat, pos.lng);
-                }
-            }} />
-        );
+    const handleSelectPosition = (lat, lng) => {
+        setPosition([lat, lng]);
+        fetchAddress(lat, lng);
     };
 
     const handleInputChange = (e) => {
@@ -82,9 +106,12 @@ const Address = () => {
 
     const handleConfirm = (e) => {
         e.preventDefault();
-        // Navigate to checkout and pass address data
-        navigate('/checkout', { state: { address: addressForm, coordinates: position } });
+        const delivery = { address: addressForm, coordinates: position };
+        onSaveDelivery?.(delivery);
+        navigate('/checkout', { state: delivery });
     };
+
+    if (cartItems.length === 0) return null;
 
     return (
         <div className="address-container">
@@ -100,76 +127,77 @@ const Address = () => {
                             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>'
                             url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
                         />
-                        <LocationMarker />
+                        <LocationMarker position={position} onSelectPosition={handleSelectPosition} />
                     </MapContainer>
                 </section>
 
                 <aside className="manual-entry-section">
                     <h2>{loading ? 'Fetching address...' : 'Manual Entry'}</h2>
+                    {geocodeError && <p className="geocode-error" role="status">{geocodeError}</p>}
                     <form className="address-form" onSubmit={handleConfirm}>
                         <div className="form-group">
                             <label htmlFor="street">Street Address</label>
-                            <input 
-                                type="text" 
-                                id="street" 
-                                name="street" 
+                            <input
+                                type="text"
+                                id="street"
+                                name="street"
                                 placeholder="House no. / Street name"
                                 value={addressForm.street}
                                 onChange={handleInputChange}
-                                required 
+                                required
                             />
                         </div>
 
                         <div className="form-row">
                             <div className="form-group">
                                 <label htmlFor="city">City</label>
-                                <input 
-                                    type="text" 
-                                    id="city" 
-                                    name="city" 
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
                                     placeholder="City"
                                     value={addressForm.city}
                                     onChange={handleInputChange}
-                                    required 
+                                    required
                                 />
                             </div>
                             <div className="form-group">
                                 <label htmlFor="state">State</label>
-                                <input 
-                                    type="text" 
-                                    id="state" 
-                                    name="state" 
+                                <input
+                                    type="text"
+                                    id="state"
+                                    name="state"
                                     placeholder="State"
                                     value={addressForm.state}
                                     onChange={handleInputChange}
-                                    required 
+                                    required
                                 />
                             </div>
                         </div>
 
                         <div className="form-row">
                             <div className="form-group">
-                                <label htmlFor="zip">ZIP / Portal Code</label>
-                                <input 
-                                    type="text" 
-                                    id="zip" 
-                                    name="zip" 
-                                    placeholder="ZIP Code"
+                                <label htmlFor="zip">ZIP / Postal Code</label>
+                                <input
+                                    type="text"
+                                    id="zip"
+                                    name="zip"
+                                    placeholder="Postal Code"
                                     value={addressForm.zip}
                                     onChange={handleInputChange}
-                                    required 
+                                    required
                                 />
                             </div>
                             <div className="form-group">
                                 <label htmlFor="country">Country</label>
-                                <input 
-                                    type="text" 
-                                    id="country" 
-                                    name="country" 
+                                <input
+                                    type="text"
+                                    id="country"
+                                    name="country"
                                     placeholder="Country"
                                     value={addressForm.country}
                                     onChange={handleInputChange}
-                                    required 
+                                    required
                                 />
                             </div>
                         </div>

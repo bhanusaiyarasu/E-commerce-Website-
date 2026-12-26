@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Cart.css';
 
@@ -28,39 +28,52 @@ const Cart = ({ cartItems, updateQuantity, removeItem }) => {
 
             <div className="cart-grid">
                 <main className="cart-items">
-                    {cartItems.map(item => (
-                        <article key={item.id} className="cart-item">
-                            <img src={item.image} alt={item.name} className="cart-item-img" />
-                            
-                            <div className="cart-item-info">
-                                <h3>{item.name}</h3>
-                                <p>Ref. 00{item.id}</p>
-                            </div>
+                    {cartItems.map(item => {
+                        const itemKey = item.cartItemId || item.id;
+                        return (
+                            <article key={itemKey} className="cart-item">
+                                <Link to={`/product/${item.id}`}>
+                                    <img src={item.image} alt={item.name} className="cart-item-img" />
+                                </Link>
 
-                            <div className="cart-item-price">
-                                ${item.price}
-                            </div>
+                                <div className="cart-item-info">
+                                    <h3>
+                                        <Link to={`/product/${item.id}`} className="cart-item-link">
+                                            {item.name}
+                                        </Link>
+                                    </h3>
+                                    <p>
+                                        Ref. 00{item.id}
+                                        {item.variant ? ` · ${item.variant}` : ''}
+                                    </p>
+                                </div>
 
-                            <div className="quantity-control">
-                                <button onClick={() => updateQuantity(item.id, -1)} aria-label="Decrease quantity">—</button>
-                                <span>{item.quantity}</span>
-                                <button onClick={() => updateQuantity(item.id, 1)} aria-label="Increase quantity">+</button>
-                            </div>
+                                <div className="cart-item-price">
+                                    ${(item.price * item.quantity).toFixed(2)}
+                                </div>
 
-                            <button 
-                                className="remove-btn" 
-                                onClick={() => removeItem(item.id)}
-                                aria-label="Remove item"
-                            >
-                                ✕
-                            </button>
-                        </article>
-                    ))}
+                                <div className="quantity-control">
+                                    <button type="button" onClick={() => updateQuantity(itemKey, -1)} aria-label="Decrease quantity">—</button>
+                                    <span>{item.quantity}</span>
+                                    <button type="button" onClick={() => updateQuantity(itemKey, 1)} aria-label="Increase quantity">+</button>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="remove-btn"
+                                    onClick={() => removeItem(itemKey)}
+                                    aria-label="Remove item"
+                                >
+                                    ✕
+                                </button>
+                            </article>
+                        );
+                    })}
                 </main>
 
                 <aside className="cart-summary">
                     <h2>Order Summary</h2>
-                    
+
                     <div className="summary-row">
                         <span>Subtotal</span>
                         <span>${subtotal.toFixed(2)}</span>
@@ -83,7 +96,7 @@ const Cart = ({ cartItems, updateQuantity, removeItem }) => {
 
                     <p className="shipping-promo">You are eligible for complimentary global shipping.</p>
 
-                    <button className="checkout-btn" onClick={() => navigate('/address')}>Proceed to Checkout</button>
+                    <button type="button" className="checkout-btn" onClick={() => navigate('/address')}>Proceed to Checkout</button>
                 </aside>
             </div>
         </div>

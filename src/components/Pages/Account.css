@@ -1,0 +1,397 @@
+.account-page {
+  min-height: 80vh;
+  background: #fdfdfc;
+  padding: 64px 5% 96px;
+}
+
+.account-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.account-guest-card {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 54px 40px;
+  background: #fff;
+  border: 1px solid #ece8df;
+  text-align: center;
+}
+
+.account-crest {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid #c5a059;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: #c5a059;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+
+.account-guest-card h1 {
+  font-size: 2.6rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 20px 0 12px;
+}
+
+.account-guest-card p {
+  color: #666;
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+.account-guest-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.account-primary-btn,
+.account-secondary-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-primary-btn {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.account-primary-btn:hover {
+  background: #c5a059;
+}
+
+.account-secondary-btn {
+  border: 1px solid #1a1a1a;
+  color: #1a1a1a;
+}
+
+.account-banner {
+  background: #111;
+  color: #fff;
+  padding: 34px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.account-eyebrow {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c5a059;
+  margin-bottom: 4px;
+}
+
+.account-identity h1 {
+  font-size: 2.2rem;
+  font-weight: 300;
+  margin: 0 0 4px;
+  letter-spacing: 1.5px;
+}
+
+.account-identity p {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  color: #bdbdbd;
+}
+
+.account-signout-btn {
+  padding: 10px 22px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-signout-btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+.account-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  border-bottom: 1px solid #e7e2d8;
+  margin-bottom: 32px;
+}
+
+.account-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 12px 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #777;
+  cursor: pointer;
+}
+
+.account-tab.active {
+  color: #1a1a1a;
+  font-weight: 600;
+  border-bottom-color: #c5a059;
+}
+
+.account-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.account-stat-card {
+  background: #fff;
+  border: 1px solid #ece8df;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-stat-card span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.account-stat-card strong {
+  font-size: 2.3rem;
+  font-weight: 400;
+}
+
+.account-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.account-box {
+  background: #fff;
+  border: 1px solid #ece8df;
+  padding: 30px;
+}
+
+.account-box h2 {
+  font-size: 1.65rem;
+  font-weight: 400;
+  margin: 0 0 16px;
+}
+
+.account-muted {
+  color: #777;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  margin: 0 0 18px;
+}
+
+.account-latest-order p,
+.account-address-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.7;
+  margin: 8px 0 16px;
+}
+
+.account-order-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+
+.account-inline-link {
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #9e7a33;
+  font-weight: 600;
+}
+
+.account-inline-link:hover {
+  color: #1a1a1a;
+}
+
+.account-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.account-order-card {
+  background: #fff;
+  border: 1px solid #ece8df;
+  padding: 26px;
+}
+
+.account-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0ece3;
+  margin-bottom: 16px;
+}
+
+.account-order-header h3 {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+}
+
+.account-order-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  background: rgba(197, 160, 89, 0.14);
+  color: #8f6b24;
+}
+
+.account-order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.account-order-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account-order-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.account-order-item div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-order-item a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 1.08rem;
+}
+
+.account-order-item span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  color: #777;
+}
+
+.account-order-item strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+
+.account-order-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f0ece3;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+}
+
+.account-address-details {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 24px;
+}
+
+.account-address-details p {
+  margin: 0 0 8px;
+}
+
+.account-wishlist-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+
+.account-mini-wishlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.account-mini-card {
+  border: 1px solid #f0ece3;
+  padding: 12px;
+  text-decoration: none;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-mini-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.account-mini-card span {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .account-stats-grid,
+  .account-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}

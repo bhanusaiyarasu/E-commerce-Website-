@@ -3,28 +3,32 @@ import './Contact.css';
 import contactImg from '../../assets/contact_hero.png';
 
 const Contact = () => {
-
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: ''
   });
-
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: value
-    });
+    }));
+    if (submitted) setSubmitted(false);
   };
 
- 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Inquiry Submitted:", formData);
-    alert("Your inquiry has been received. Our concierge will contact you shortly   .");
+    setSubmitted(true);
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      message: ''
+    });
   };
 
   return (
@@ -51,12 +55,12 @@ const Contact = () => {
           <img src={contactImg} alt="Husk & Harbour Studio" className="contact-studio-img" />
         </div>
 
-     
         <div className="contact-form-wrapper">
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label>Full Name</label>
+              <label htmlFor="contact-name">Full Name</label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 value={formData.name}
@@ -67,8 +71,9 @@ const Contact = () => {
             </div>
 
             <div className="form-group">
-              <label>Email Address</label>
+              <label htmlFor="contact-email">Email Address</label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 value={formData.email}
@@ -79,8 +84,9 @@ const Contact = () => {
             </div>
 
             <div className="form-group">
-              <label>Subject</label>
+              <label htmlFor="contact-subject">Subject</label>
               <input
+                id="contact-subject"
                 type="text"
                 name="subject"
                 value={formData.subject}
@@ -90,8 +96,9 @@ const Contact = () => {
             </div>
 
             <div className="form-group">
-              <label>Message</label>
+              <label htmlFor="contact-message">Message</label>
               <textarea
+                id="contact-message"
                 name="message"
                 rows="5"
                 value={formData.message}
@@ -100,6 +107,12 @@ const Contact = () => {
                 required
               ></textarea>
             </div>
+
+            {submitted && (
+              <p className="contact-status" role="status">
+                Your inquiry has been received. Our concierge will contact you shortly.
+              </p>
+            )}
 
             <button type="submit" className="submit-btn">Send Inquiry</button>
           </form>

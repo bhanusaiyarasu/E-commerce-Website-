@@ -1,6 +1,5 @@
-  
 .tos-container {
-    padding: 20px 10% 80px;
+    padding: 60px 10% 80px;
     background-color: #fff;
     min-height: 100vh;
     font-family: 'Inter', sans-serif;
@@ -10,7 +9,7 @@
 
 .tos-header {
     text-align: center;
-    margin-bottom: 80px;
+    margin-bottom: 50px;
     animation: fadeInDown 0.8s ease-out;
 }
 
@@ -20,7 +19,7 @@
     font-weight: 300;
     letter-spacing: 4px;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .tos-header p {
@@ -28,6 +27,39 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     font-size: 0.9rem;
+    margin-bottom: 35px;
+}
+
+.policy-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 28px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.policy-tab {
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #777;
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.policy-tab:hover {
+    color: #1a1a1a;
+}
+
+.policy-tab.active {
+    color: #1a1a1a;
+    font-weight: 600;
+    border-bottom-color: #c5a059;
 }
 
 .tos-content {
@@ -40,8 +72,39 @@
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
 }
 
+.policy-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 20px;
+    padding: 24px 28px;
+    margin-bottom: 50px;
+    background: #fcfcfc;
+    border: 1px solid #eee;
+}
+
+.policy-highlight-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.policy-highlight-item span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+}
+
+.policy-highlight-item strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
 .tos-section {
     margin-bottom: 50px;
+    scroll-margin-top: 90px;
 }
 
 .tos-section h2 {
@@ -68,6 +131,47 @@
     margin-bottom: 10px;
 }
 
+.policy-storage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.policy-storage-card {
+    padding: 20px;
+    background: #fcfcfc;
+    border: 1px solid #eee;
+}
+
+.storage-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.storage-card-header code {
+    font-size: 0.85rem;
+    color: #1a1a1a;
+    background: rgba(197, 160, 89, 0.12);
+    padding: 3px 8px;
+}
+
+.storage-card-header span {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+}
+
+.policy-storage-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
 .last-updated {
     font-style: italic;
     color: #bbb;
@@ -82,7 +186,8 @@
 }
 
 @media (max-width: 768px) {
-    .tos-container { padding: 100px 5% 60px; }
-    .tos-header h1 { font-size: 2.5rem; }
-    .tos-content { padding: 30px; }
+    .tos-container { padding: 50px 5% 60px; }
+    .tos-header h1 { font-size: 2.3rem; }
+    .tos-content { padding: 30px 22px; }
+    .policy-storage-grid { grid-template-columns: 1fr; }
 }
